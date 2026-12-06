@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новая заявка — ContentLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --bg: #0a0a0c; --surface: #121216; --border: rgba(255,255,255,.15);
+      --text: #f0f0f5; --text-muted: #9aa0aa;
+      --accent: #e63946; --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', sans-serif;
+      background: radial-gradient(800px 500px at 50% -10%, rgba(230,57,70,.15), transparent 70%), var(--bg);
+      color: var(--text); display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+      color-scheme: dark;
+    }
+    a { color: inherit; text-decoration: none; }
+    
+    .top-bar {
+      width: 100%; padding: 1.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 900; font-size: 1.2rem; letter-spacing: -1px; text-transform: uppercase; }
+    .top-bar nav a { color: var(--text-muted); font-size: .9rem; margin-left: 1.5rem; }
+    .top-bar nav a:hover { color: var(--text); }
+
+    .booking-wrap {
+      width: min(600px, 90vw); margin: 2rem 0 5rem;
+    }
+    h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 2rem; }
+
+    .card-form {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2.5rem;
+    }
+    .card-form label {
+      display: block; margin-bottom: 1.5rem;
+      font-size: .85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+    }
+    
+    /* ЖЕСТКИЙ ФИКС ПОЛЕЙ ВВОДА */
+    .card-form input, .card-form select {
+      width: 100% !important; margin-top: .6rem !important; padding: 1rem !important;
+      background: #000000 !important; border: 1px solid var(--border) !important;
+      color: #ffffff !important; border-radius: 12px !important; font-family: inherit !important; font-size: 1rem !important;
+      transition: border-color .2s !important;
+      box-sizing: border-box !important;
+    }
+    .card-form input:focus, .card-form select:focus { outline: none !important; border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(230,57,70,.3) !important; }
+    .card-form select option { background: var(--surface) !important; color: var(--text) !important; }
+    
+    .card-form fieldset {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem 1.5rem; margin: 0 0 1.5rem;
+    }
+    .card-form legend { color: var(--text-muted); font-size: .85rem; padding: 0 .5rem; }
+    .radio-row { display: flex; align-items: center; gap: .8rem; margin: .8rem 0; font-size: .95rem; color: var(--text); cursor: pointer; }
+    .radio-row input { width: auto !important; margin: 0 !important; accent-color: var(--accent) !important; }
+
+    .error { display: block; color: var(--accent); font-size: .8rem; margin-top: .4rem; min-height: 1em; font-weight: 500; }
+    .hint { color: var(--text-muted); font-size: .8rem; display: block; margin-top: .4rem; }
+
+    .btn-primary {
+      width: 100%; padding: 1.1rem; background: var(--accent); color: #fff;
+      font-weight: 700; font-size: 1rem; border: none; border-radius: 999px; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: #ff4d5e; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="index.html" class="logo">ContentLab</a>
+    <nav>
+      <a href="cabinet.html">Личный кабинет</a>
+      <a href="#" id="logoutBtn">Выйти</a>
+    </nav>
+  </header>
+
+  <div class="booking-wrap">
+    <h1>Новая заявка</h1>
+    <form id="bookingForm" class="card-form" novalidate>
+      <label>Съемочный зал
+        <select name="hall" required>
+          <option value="">— выберите зал —</option>
+          <option>Зал с циклорамой</option>
+          <option>Неоновая комната</option>
+          <option>Интерьерный зал</option>
+        </select>
+        <span class="error" data-for="hall"></span>
+      </label>
+
+      <label>Дата и время
+        <input type="datetime-local" name="dateStart" id="dateStart" required>
+        <span class="error" data-for="dateStart"></span>
+      </label>
+
+      <label>Опции
+        <select name="options" multiple size="3">
+          <option>Базовый свет</option>
+          <option>Цветной свет RGB</option>
+          <option>Дым-машина</option>
+        </select>
+        <span class="hint">Ctrl / Cmd для выбора нескольких</span>
+      </label>
+
+      <fieldset>
+        <legend>Способ оплаты</legend>
+        <label class="radio-row"><input type="radio" name="payment" value="Очно"> Очно</label>
+        <label class="radio-row"><input type="radio" name="payment" value="СБП"> СБП</label>
+        <span class="error" data-for="payment"></span>
+      </fieldset>
+
+      <button type="submit" class="btn-primary">Отправить заявку</button>
+    </form>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const user = Auth.current();
+    if (!user || user.role !== 'user') location.href = 'login.html';
+
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById('dateStart').min = now.toISOString().slice(0, 16);
+
+    const preset = new URLSearchParams(location.search).get('hall');
+    if (preset) document.querySelector('[name="hall"]').value = preset;
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      f.querySelectorAll('.error').forEach(x => x.textContent = '');
+
+      const hall = f.elements.hall.value;
+      const dateStart = f.elements.dateStart.value;
+      const payment = f.querySelector('input[name="payment"]:checked')?.value;
+      const options = [...f.elements.options.selectedOptions].map(o => o.value);
+
+      let ok = true;
+      if (!hall) { f.querySelector('.error[data-for="hall"]').textContent = 'Выберите зал'; ok = false; }
+      if (!dateStart) { f.querySelector('.error[data-for="dateStart"]').textContent = 'Укажите дату и время'; ok = false; }
+      else if (new Date(dateStart) <= new Date()) { f.querySelector('.error[data-for="dateStart"]').textContent = 'Дата не может быть в прошлом'; ok = false; }
+      if (!payment) { f.querySelector('.error[data-for="payment"]').textContent = 'Выберите способ оплаты'; ok = false; }
+      if (!ok) return;
+
+      const bookings = DB.get('bookings');
+      bookings.push({
+        id: DB.id(),
+        userId: user.id,
+        hall, dateStart, payment, options,
+        status: 'Новая',
+        createdAt: new Date().toISOString()
+      });
+      DB.set('bookings', bookings);
+      alert('Заявка отправлена администратору!');
+      location.href = 'cabinet.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — ContentLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --bg: #0a0a0c; --surface: #121216; --border: rgba(255,255,255,.07);
+      --text: #f0f0f5; --text-muted: #86868b;
+      --accent: #e63946; --accent-hover: #ff4d5e; --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Inter', sans-serif;
+      background: var(--bg); color: var(--text);
+      display: flex; min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .sidebar {
+      width: 260px; padding: 2.5rem 1.5rem;
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .logo {
+      font-weight: 900; font-size: 1.3rem;
+      letter-spacing: -1px; text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+    .sidebar nav { display: flex; flex-direction: column; gap: .5rem; }
+    .sidebar nav a {
+      padding: .8rem 1rem; border-radius: 12px;
+      color: var(--text-muted); font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .sidebar nav a:hover { background: var(--surface); color: var(--text); }
+    .sidebar nav a.active { background: var(--accent); color: #fff; }
+    
+    .main-content { flex: 1; padding: 3rem 4rem; }
+    h1#hello {
+      font-size: 2.5rem; font-weight: 900;
+      letter-spacing: -1px; margin: 0 0 2.5rem;
+    }
+    
+    .btn-primary {
+      display: inline-block; padding: .8rem 1.5rem;
+      background: var(--accent); color: #fff;
+      font-weight: 600; border-radius: 999px;
+      border: none; cursor: pointer; font-size: .9rem;
+      transition: background .2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem;
+      display: flex; flex-direction: column; gap: .5rem;
+    }
+    .card h3 { margin: 0; font-size: 1.3rem; font-weight: 700; }
+    .card p { margin: 0; color: var(--text-muted); font-size: .9rem; }
+    
+    .status {
+      display: inline-block; padding: .3rem .8rem;
+      border-radius: 999px; font-size: .75rem; font-weight: 700;
+      margin-top: .5rem; align-self: flex-start;
+    }
+    .status-new { background: rgba(255,92,138,.15); color: #ff5c8a; }
+    .status-ok { background: rgba(46,204,113,.15); color: #5fe39b; }
+    .status-done { background: rgba(154,160,170,.15); color: #c3c8d0; }
+    .status-cancel { background: rgba(255,92,138,.15); color: #ff8fb0; }
+
+    .review-box {
+      margin-top: 1rem; padding: 1rem;
+      background: var(--bg); border-radius: 12px;
+      font-size: .85rem; color: var(--text-muted);
+    }
+    .review-box b { color: var(--text); }
+
+    dialog.modal {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 2rem; width: min(460px, 90vw);
+    }
+    dialog.modal::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(4px); }
+    dialog.modal h2 { margin-top: 0; }
+    dialog.modal select, dialog.modal textarea {
+      width: 100%; padding: .7rem; margin-top: .4rem;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; font-family: inherit;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+    .btn { padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+    .btn-primary { border: none; background: var(--accent); }
+
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--border); border-right: none; }
+      .logo { margin-bottom: 0; }
+      .sidebar nav { flex-direction: row; gap: .5rem; }
+      .main-content { padding: 2rem 1rem; }
+      h1#hello { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="index.html" class="logo">ContentLab</a>
+    <nav>
+      <a href="cabinet.html" class="active">Мои заявки</a>
+      <a href="booking.html">+ Новая заявка</a>
+      <a href="#" id="logoutBtn">Выйти</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <h1 id="hello"></h1>
+    <div id="bookingsList" class="grid-3"></div>
+  </main>
+
+  <dialog id="reviewDialog" class="modal">
+    <form method="dialog" id="reviewForm">
+      <h2>Оставить отзыв</h2>
+      <label>Оценка
+        <select name="rating" required>
+          <option value="5">5 — отлично</option>
+          <option value="4">4 — хорошо</option>
+          <option value="3">3 — нормально</option>
+          <option value="2">2 — плохо</option>
+          <option value="1">1 — ужасно</option>
+        </select>
+      </label>
+      <label>Комментарий
+        <textarea name="comment" rows="4" maxlength="1000"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button value="cancel" class="btn">Отмена</button>
+        <button value="save" class="btn btn-primary">Отправить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const user = Auth.current();
+    if (!user || user.role !== 'user') location.href = 'login.html';
+    document.getElementById('hello').textContent = 'Здравствуйте, ' + user.fullName;
+
+    let currentBookingId = null;
+
+    function render() {
+      const all = DB.get('bookings').filter(b => b.userId === user.id);
+      const reviews = DB.get('reviews');
+      const box = document.getElementById('bookingsList');
+
+      if (!all.length) {
+        box.innerHTML = '<p>Пока нет заявок. <a href="booking.html">Создать первую</a></p>';
+        return;
+      }
+
+      box.innerHTML = all
+        .slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map(b => {
+          const rev = reviews.find(r => r.bookingId === b.id);
+          const date = new Date(b.dateStart).toLocaleString('ru-RU');
+          const statusClass = {
+            'Новая': 'status-new',
+            'Съемка назначена': 'status-ok',
+            'Завершено': 'status-done',
+            'Отменено': 'status-cancel'
+          }[b.status];
+          const canReview = b.status === 'Завершено' && !rev;
+          return `
+            <article class="card">
+              <h3>${b.hall}</h3>
+              <p>${date}</p>
+              <p>Оплата: ${b.payment}</p>
+              ${b.options.length ? `<p>Опции: ${b.options.join(', ')}</p>` : ''}
+              <span class="status ${statusClass}">${b.status}</span>
+              ${rev ? `<div class="review-box"><b>Ваш отзыв:</b> ${'★'.repeat(rev.rating)}${'☆'.repeat(5-rev.rating)}<br>${rev.comment || ''}</div>` : ''}
+              ${canReview ? `<button class="btn btn-primary" data-review="${b.id}" style="margin-top:1rem;">Оставить отзыв</button>` : ''}
+            </article>`;
+        }).join('');
+
+      box.querySelectorAll('[data-review]').forEach(btn => {
+        btn.onclick = () => {
+          currentBookingId = btn.dataset.review;
+          document.getElementById('reviewDialog').showModal();
+        };
+      });
+    }
+
+    document.getElementById('reviewForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const dlg = document.getElementById('reviewDialog');
+      if (e.submitter?.value === 'cancel') { dlg.close(); return; }
+      const f = e.target;
+      const reviews = DB.get('reviews');
+      reviews.push({
+        id: DB.id(),
+        bookingId: currentBookingId,
+        rating: +f.elements.rating.value,
+        comment: f.elements.comment.value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      DB.set('reviews', reviews);
+      dlg.close();
+      f.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
