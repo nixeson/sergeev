@@ -6,13 +6,14 @@
   <title>ContentLab — бронирование съемочных залов</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
-    /* Твой стиль "Студийный журнал" */
+    /* ===== СТИЛЬ "СТУДИЙНЫЙ ЖУРНАЛ" ===== */
     :root {
       --bg: #0a0a0c; --surface: #121216; --border: rgba(255,255,255,.07);
-      --text: #f0f0f5; --text-muted: #86868b; --accent: #e63946; --accent-hover: #ff4d5e; --radius: 24px;
+      --text: #f0f0f5; --text-muted: #86868b; --accent: #e63946; --radius: 24px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    
     body {
       margin: 0 !important; font-family: 'Inter', -apple-system, sans-serif !important;
       background: var(--bg) !important; color: var(--text) !important;
@@ -20,7 +21,6 @@
     }
     a { color: inherit; text-decoration: none; }
 
-    /* Floating Header */
     .site-header {
       position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
       width: min(1200px, 92vw); z-index: 100; display: flex; align-items: center;
@@ -41,14 +41,7 @@
       padding: .5rem 1.2rem; background: var(--accent) !important; color: #fff !important;
       border-radius: 999px !important; font-weight: 600;
     }
-    
-    /* Общие кнопки */
-    .btn { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; transition: .2s; font-family: inherit; font-size: .9rem;}
-    .btn:hover { background: rgba(255,255,255,.1); }
-    .btn-primary { background: var(--accent); color: #fff; border: none; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
-    /* Hero Section */
     .hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; padding: 10rem 5vw 4rem; max-width: 1400px; margin: 0 auto; }
     .hero-text h1 {
       font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: .95; letter-spacing: -3px; margin: 0 0 1.5rem;
@@ -56,7 +49,6 @@
     }
     .hero-text p { font-size: 1.1rem; color: var(--text-muted) !important; max-width: 400px; margin: 0 0 2rem; }
 
-    /* Slider */
     .slider { position: relative; height: 600px; border-radius: var(--radius) !important; overflow: hidden; box-shadow: 0 30px 60px -15px rgba(0,0,0,.9); border: 1px solid var(--border) !important; background: #000 !important; }
     .slides { display: flex; height: 100%; transition: transform .7s cubic-bezier(.77,0,.18,1); }
     .slide { flex: 0 0 100%; height: 100%; background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem; position: relative; }
@@ -65,6 +57,18 @@
     .slide h2 { font-size: 2rem; font-weight: 800; margin: 0 0 .5rem; letter-spacing: -1px; color: #fff !important; }
     .slide p { color: #ccc !important; margin: 0 0 1.5rem; font-size: 1rem; }
     
+    .slide-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; align-self: flex-start; position: relative; z-index: 10; }
+    .btn-slide { 
+      display: inline-flex !important; align-items: center !important; justify-content: center !important; 
+      padding: 0.9rem 2rem !important; border-radius: 999px !important; font-weight: 700 !important; 
+      font-size: 0.9rem !important; font-family: inherit !important; cursor: pointer !important; 
+      transition: all 0.2s !important; text-decoration: none !important; border: none !important;
+    }
+    .btn-slide-primary { background: #e63946 !important; color: #ffffff !important; }
+    .btn-slide-primary:hover { background: #ff4d5e !important; transform: translateY(-2px) !important; }
+    .btn-slide-outline { background: transparent !important; color: #ffffff !important; border: 1px solid rgba(255,255,255,0.3) !important; }
+    .btn-slide-outline:hover { background: rgba(255,255,255,0.1) !important; border-color: #ffffff !important; }
+
     .slider-prev, .slider-next { position: absolute; bottom: 2rem; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.1); border: none; color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s; z-index: 2; }
     .slider-prev { right: 4.5rem; } .slider-next { right: 2rem; }
     .slider-prev:hover, .slider-next:hover { background: var(--accent); }
@@ -72,7 +76,6 @@
     .slider-dots button { width: 40px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.2); border: none; cursor: pointer; transition: background .2s; }
     .slider-dots button.active { background: var(--accent); }
 
-    /* Benefits & Reviews */
     .benefits { padding: 6rem 5vw; max-width: 1400px; margin: 0 auto; }
     .benefits h2 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin: 0 0 3rem; text-align: center; color: var(--text) !important; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
@@ -81,13 +84,17 @@
     .card h3 { font-size: 1.3rem; margin: 0 0 1rem; font-weight: 700; color: var(--text) !important; }
     .card p { color: var(--text-muted) !important; font-size: .95rem; margin: 0; }
 
-    /* Модалка */
     dialog.modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; width: min(500px, 90vw); }
     dialog.modal::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(4px); }
     dialog.modal h2 { margin-top: 0; font-size: 1.8rem; }
     dialog.modal p { color: var(--text-muted); margin: .5rem 0; }
     dialog.modal b { color: var(--text); }
     .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; }
+    
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; transition: .2s; font-family: inherit; font-size: .9rem;}
+    .btn:hover { background: rgba(255,255,255,.1); }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
     footer { padding: 3rem 5vw; text-align: center; color: var(--text-muted) !important; font-size: .85rem; border-top: 1px solid var(--border) !important; }
     footer a { color: var(--text-muted) !important; text-decoration: underline !important; text-underline-offset: 3px; }
@@ -115,9 +122,7 @@
       <p>Профессиональные съемочные залы в центре города. Бронирование за 1 минуту. Свет и оборудование уже включены в стоимость.</p>
     </div>
     <div class="slider">
-      <div class="slides" id="slides">
-        <!-- Данные слайдов будут подтягиваться из БД -->
-      </div>
+      <div class="slides" id="slides"></div>
       <div class="slider-dots" id="dots"></div>
       <button class="slider-prev" aria-label="Назад">‹</button>
       <button class="slider-next" aria-label="Вперед">›</button>
@@ -143,7 +148,7 @@
     <p><a href="privacy.html">Политика обработки ПДн</a> · <a href="consent.html">Согласие на обработку ПДн</a></p>
   </footer>
 
-  <!-- Модалка подробностей о зале -->
+  <!-- Модальное окно -->
   <dialog id="hallModal" class="modal">
     <h2 id="modalHallName"></h2>
     <p id="modalHallDesc"></p>
@@ -162,88 +167,104 @@
   <script src="js/auth.js"></script>
   <script src="js/common.js"></script>
   <script>
-    // Инициализация данных при первом заходе
-    DB.init();
-
-    const slidesBox = document.getElementById('slides');
-    const dotsBox = document.getElementById('dots');
-    
-    // Функция для отрисовки слайдов из базы
-    function renderSlides() {
-      const halls = DB.get('halls');
-      slidesBox.innerHTML = halls.map(h => `
-        <div class="slide" style="background-image:url('${h.image}')">
-          <h2>${escapeHTML(h.name)}</h2>
-          <p>${h.basePrice} ₽ / час · ${escapeHTML(h.desc)}</p>
-          <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-self:flex-start;">
-            <a href="booking.html?hall=${h.id}" class="btn btn-primary">Забронировать</a>
-            <button class="btn" onclick="openHallModal('${h.id}')">Подробнее</button>
-          </div>
-        </div>
-      `).join('');
-
-      dotsBox.innerHTML = '';
-      const total = halls.length;
-      for (let i = 0; i < total; i++) {
-        const b = document.createElement('button');
-        b.onclick = () => go(i);
-        dotsBox.appendChild(b);
-      }
-      go(0);
-    }
-
-    let idx = 0;
-    function go(i) {
-      const total = slidesBox.children.length;
-      idx = (i + total) % total;
-      slidesBox.style.transform = `translateX(-${idx * 100}%)`;
-      [...dotsBox.children].forEach((d, k) => d.classList.toggle('active', k === idx));
-    }
-    document.querySelector('.slider-prev').onclick = () => go(idx - 1);
-    document.querySelector('.slider-next').onclick = () => go(idx + 1);
-    setInterval(() => go(idx + 1), 6000);
-
-    // Модалка зала
+    // Создаем глобальную функцию для открытия модалки
     window.openHallModal = function(hallId) {
-      const hall = DB.get('halls').find(h => h.id === hallId);
-      if (!hall) return;
-      document.getElementById('modalHallName').textContent = hall.name;
+      // Получаем залы (с защитой от ошибок)
+      let halls = [];
+      try { halls = DB.get('halls'); } catch(e) { console.error("Ошибка чтения базы:", e); }
+      
+      const hall = halls.find(h => h.id === hallId);
+      if (!hall) {
+        alert("Ошибка: Данные зала не найдены в базе. Возможно, база устарела. Очистите кэш (F12 -> localStorage.clear()).");
+        return;
+      }
+      
+      document.getElementById('modalHallName').textContent = hall.name || '';
       document.getElementById('modalHallDesc').textContent = hall.desc || '';
       document.getElementById('modalHallArea').textContent = hall.area || '—';
       document.getElementById('modalHallHeight').textContent = hall.height || '—';
       document.getElementById('modalHallEquip').textContent = hall.equipment || '—';
       document.getElementById('modalHallRules').textContent = hall.rules || '—';
-      document.getElementById('modalHallPrice').textContent = hall.basePrice;
+      document.getElementById('modalHallPrice').textContent = hall.basePrice || 0;
       document.getElementById('modalBookBtn').href = `booking.html?hall=${hall.id}`;
+      
       document.getElementById('hallModal').showModal();
     };
 
-    // Отзывы
-    function renderReviews() {
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof DB !== 'undefined') DB.init();
+      
+      const slidesBox = document.getElementById('slides');
+      const dotsBox = document.getElementById('dots');
+      
+      // Отрисовка слайдов
+      let halls = [];
+      try { halls = DB.get('halls'); } catch(e) { halls = []; }
+      
+      if (halls.length === 0) {
+        slidesBox.innerHTML = '<div style="color:white; padding:3rem;">Загрузка залов... Пожалуйста, обновите страницу.</div>';
+        return;
+      }
+
+      slidesBox.innerHTML = halls.map(h => `
+        <div class="slide" style="background-image:url('${h.image}')">
+          <h2>${h.name}</h2>
+          <p>${h.basePrice} ₽ / час · ${h.desc}</p>
+          <div class="slide-buttons">
+            <a href="booking.html?hall=${h.id}" class="btn-slide btn-slide-primary">Забронировать</a>
+            <!-- ЖЕСТКИЙ ВЫЗОВ ЧЕРЕЗ onclick -->
+            <button onclick="openHallModal('${h.id}')" class="btn-slide btn-slide-outline">Подробнее</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Точки навигации
+      dotsBox.innerHTML = '';
+      for (let i = 0; i < halls.length; i++) {
+        const b = document.createElement('button');
+        b.onclick = () => go(i);
+        dotsBox.appendChild(b);
+      }
+      go(0);
+
+      // Функция переключения слайдов
+      let idx = 0;
+      window.go = function(i) {
+        const total = slidesBox.children.length;
+        if(total === 0) return;
+        idx = (i + total) % total;
+        slidesBox.style.transform = `translateX(-${idx * 100}%)`;
+        [...dotsBox.children].forEach((d, k) => d.classList.toggle('active', k === idx));
+      }
+      
+      document.querySelector('.slider-prev').onclick = () => go(idx - 1);
+      document.querySelector('.slider-next').onclick = () => go(idx + 1);
+      setInterval(() => go(idx + 1), 6000);
+
+      // Отрисовка отзывов
       const reviews = DB.get('reviews').filter(r => r.status === 'approved');
       const users = DB.get('users');
       const bookings = DB.get('bookings');
-      const halls = DB.get('halls');
-      const box = document.getElementById('reviewsList');
+      const reviewsBox = document.getElementById('reviewsList');
       
-      if (!reviews.length) { box.innerHTML = '<p style="color:var(--text-muted);">Пока нет отзывов.</p>'; return; }
-      
-      box.innerHTML = reviews.slice(-3).reverse().map(r => {
-        const u = users.find(x => x.id === r.userId);
-        const b = bookings.find(x => x.id === r.bookingId);
-        const h = b ? halls.find(x => x.id === b.hallId) : null;
-        const authorName = u ? u.fullName.split(' ')[0] + ' ' + (u.fullName.split(' ')[1]?.[0] || '') + '.' : 'Клиент';
-        return `<article class="card">
-          <h3>${escapeHTML(h?.name || 'Зал')}</h3>
-          <p style="color:#f1c40f; font-size:1.2rem; margin-bottom:.5rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</p>
-          <p>${escapeHTML(r.comment || '')}</p>
-          <small style="color:var(--text-muted); margin-top:1rem; display:block;">— ${escapeHTML(authorName)}</small>
-        </article>`;
-      }).join('');
-    }
-
-    renderSlides();
-    renderReviews();
+      if (reviews.length > 0) {
+        reviewsBox.innerHTML = reviews.slice(-3).reverse().map(r => {
+          const u = users.find(x => x.id === r.userId);
+          const b = bookings.find(x => x.id === r.bookingId);
+          const h = b ? halls.find(x => x.id === b.hallId) : null;
+          const authorName = u ? u.fullName.split(' ')[0] : 'Клиент';
+          return `<article class="card">
+            <h3>${h?.name || 'Зал'}</h3>
+            <p style="color:#f1c40f; font-size:1.2rem; margin-bottom:.5rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</p>
+            <p>${r.comment || ''}</p>
+            <small style="color:var(--text-muted); margin-top:1rem; display:block;">— ${authorName}</small>
+          </article>`;
+        }).join('');
+      } else {
+        reviewsBox.innerHTML = '<p style="color:var(--text-muted);">Пока нет отзывов.</p>';
+      }
+    });
   </script>
 </body>
 </html>
