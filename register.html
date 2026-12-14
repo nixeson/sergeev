@@ -6,6 +6,7 @@
   <title>Регистрация — ContentLab</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
+    /* Твой стиль "Студийный журнал" */
     :root {
       --bg: #0a0a0c; --surface: #121216; --border: rgba(255,255,255,.15);
       --text: #f0f0f5; --text-muted: #9aa0aa;
@@ -21,7 +22,9 @@
     
     .split-layout { display: flex; width: 100%; min-height: 100vh; }
     .visual-side {
-      flex: 1; background: linear-gradient(135deg, rgba(230,57,70,.2), transparent), url('images/photo_2026-12-04_08-51-14.jpg') center/cover;
+      flex: 1; 
+      /* Используем картинку циклорамы */
+      background: linear-gradient(135deg, rgba(230,57,70,.2), transparent), url('images/photo_2026-12-04_08-51-14.jpg') center/cover;
       display: flex; align-items: flex-end; padding: 4rem;
     }
     .visual-side h2 { font-size: 3rem; font-weight: 900; letter-spacing: -1px; margin: 0; max-width: 400px; line-height: 1.1; text-shadow: 0 5px 20px rgba(0,0,0,.5); color: #fff; }
@@ -40,7 +43,7 @@
     .auth-card h1 { font-size: 2rem; font-weight: 900; letter-spacing: -1px; margin: 0 0 2rem; color: var(--text); }
     .auth-card label { display: block; margin-bottom: 1.2rem; font-size: .85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
     
-    /* ЖЕСТКИЙ ФИКС ПОЛЕЙ ВВОДА (!important перебивает style.css) */
+    /* Жесткий фикс полей ввода под темную тему */
     .auth-card input {
       width: 100% !important; margin-top: .6rem !important; padding: .9rem !important;
       background: #000000 !important; border: 1px solid var(--border) !important;
@@ -51,7 +54,7 @@
     .auth-card input:focus { outline: none !important; border-color: var(--accent) !important; box-shadow: 0 0 0 2px rgba(230,57,70,.3) !important; }
     .auth-card input.is-invalid { border-color: var(--accent) !important; }
 
-    /* Фикс автозаполнения (чтобы не было синего/белого фона) */
+    /* Фикс автозаполнения (чтобы не было синего фона) */
     .auth-card input:-webkit-autofill,
     .auth-card input:-webkit-autofill:hover, 
     .auth-card input:-webkit-autofill:focus, 
@@ -70,7 +73,7 @@
     .btn-primary {
       width: 100%; padding: 1.1rem; background: var(--accent); color: #fff;
       font-weight: 700; font-size: 1rem; border: none; border-radius: 999px; cursor: pointer;
-      transition: background .2s, transform .1s; margin-top: .5rem;
+      transition: background .2s, transform .1s; margin-top: .5rem; font-family: inherit;
     }
     .btn-primary:hover { background: #ff4d5e; transform: translateY(-1px); }
     .auth-switch { display: block; text-align: center; margin-top: 1.5rem; font-size: .9rem; color: var(--text-muted); transition: color .2s; }
@@ -129,6 +132,7 @@
   <script src="js/auth.js"></script>
   <script src="js/common.js"></script>
   <script>
+    DB.init();
     const form = document.getElementById('regForm');
     const reLogin = /^[a-zA-Z0-9]{6,}$/;
     const rePhone = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
@@ -164,12 +168,16 @@
         email: form.elements.email.value.trim(),
         consentPD: form.elements.consentPD.checked
       };
+      
       if (!validate(data)) return;
+
       try {
         Auth.register(data);
         showToast('Пользователь создан! Теперь войдите.', 'success');
         setTimeout(() => { location.href = 'login.html'; }, 1500);
-      } catch (ex) { err('login', ex.message); }
+      } catch (ex) { 
+        err('login', ex.message); 
+      }
     });
   </script>
 </body>

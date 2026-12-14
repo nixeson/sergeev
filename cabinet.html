@@ -6,6 +6,7 @@
   <title>Личный кабинет — ContentLab</title>
   <link rel="stylesheet" href="css/style.css">
   <style>
+    /* ===== ТВОЙ СТИЛЬ "СТУДИЙНЫЙ ЖУРНАЛ" ===== */
     :root {
       --bg: #0a0a0c; --surface: #121216; --border: rgba(255,255,255,.07);
       --text: #f0f0f5; --text-muted: #86868b;
@@ -15,10 +16,11 @@
     body {
       margin: 0; font-family: 'Inter', sans-serif;
       background: var(--bg); color: var(--text);
-      display: flex; min-height: 100vh;
+      display: flex; min-height: 100vh; color-scheme: dark;
     }
     a { color: inherit; text-decoration: none; }
 
+    /* Боковое меню */
     .sidebar {
       width: 260px; padding: 2.5rem 1.5rem;
       border-right: 1px solid var(--border);
@@ -26,84 +28,88 @@
       position: sticky; top: 0; height: 100vh;
     }
     .logo {
-      font-weight: 900; font-size: 1.3rem;
-      letter-spacing: -1px; text-transform: uppercase;
-      margin-bottom: 3rem;
+      font-weight: 900; font-size: 1.3rem; letter-spacing: -1px; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent), #7c5cff);
+      -webkit-background-clip: text; background-clip: text; color: transparent !important;
+      margin-bottom: 3rem; display: block;
     }
     .sidebar nav { display: flex; flex-direction: column; gap: .5rem; }
-    .sidebar nav a {
-      padding: .8rem 1rem; border-radius: 12px;
-      color: var(--text-muted); font-weight: 500;
-      transition: background .2s, color .2s;
+    .sidebar nav button, .sidebar nav a {
+      padding: .8rem 1rem; border-radius: 12px; background: transparent; border: none;
+      color: var(--text-muted); font-weight: 500; font-size: 1rem; font-family: inherit;
+      text-align: left; cursor: pointer; transition: background .2s, color .2s;
+      display: flex; align-items: center; gap: 10px;
     }
-    .sidebar nav a:hover { background: var(--surface); color: var(--text); }
-    .sidebar nav a.active { background: var(--accent); color: #fff; }
+    .sidebar nav button:hover, .sidebar nav a:hover { background: var(--surface); color: var(--text); }
+    .sidebar nav button.active { background: var(--accent); color: #fff; }
     
+    /* Основной контент */
     .main-content { flex: 1; padding: 3rem 4rem; }
     h1#hello {
-      font-size: 2.5rem; font-weight: 900;
-      letter-spacing: -1px; margin: 0 0 2.5rem;
+      font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin: 0 0 2.5rem;
     }
     
-    .btn-primary {
-      display: inline-block; padding: .8rem 1.5rem;
-      background: var(--accent); color: #fff;
-      font-weight: 600; border-radius: 999px;
-      border: none; cursor: pointer; font-size: .9rem;
-      transition: background .2s;
+    /* Кнопки */
+    .btn {
+      display: inline-block; padding: .8rem 1.5rem; background: var(--surface); color: var(--text);
+      font-weight: 600; border-radius: 999px; border: 1px solid var(--border);
+      cursor: pointer; font-size: .9rem; transition: all .2s; font-family: inherit;
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:hover { background: rgba(255,255,255,.1); }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 
-    .grid-3 {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
+    /* Сетка карточек */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 2rem;
-      display: flex; flex-direction: column; gap: .5rem;
+      border-radius: var(--radius); padding: 2rem; display: flex; flex-direction: column; gap: .5rem;
     }
     .card h3 { margin: 0; font-size: 1.3rem; font-weight: 700; }
     .card p { margin: 0; color: var(--text-muted); font-size: .9rem; }
     
+    /* Статусы */
     .status {
-      display: inline-block; padding: .3rem .8rem;
-      border-radius: 999px; font-size: .75rem; font-weight: 700;
-      margin-top: .5rem; align-self: flex-start;
+      display: inline-block; padding: .3rem .8rem; border-radius: 999px;
+      font-size: .75rem; font-weight: 700; margin-top: .5rem; align-self: flex-start;
     }
     .status-new { background: rgba(255,92,138,.15); color: #ff5c8a; }
     .status-ok { background: rgba(46,204,113,.15); color: #5fe39b; }
     .status-done { background: rgba(154,160,170,.15); color: #c3c8d0; }
     .status-cancel { background: rgba(255,92,138,.15); color: #ff8fb0; }
 
+    /* Блок отзыва */
     .review-box {
-      margin-top: 1rem; padding: 1rem;
-      background: var(--bg); border-radius: 12px;
-      font-size: .85rem; color: var(--text-muted);
+      margin-top: 1rem; padding: 1rem; background: var(--bg); border-radius: 12px;
+      font-size: .85rem; color: var(--text-muted); border: 1px solid var(--border);
     }
     .review-box b { color: var(--text); }
 
+    /* Профиль */
+    .profile-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem; max-width: 500px; }
+    .profile-form label { display: block; margin-bottom: 1.5rem; font-size: .85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .profile-form input { width: 100%; margin-top: .6rem; padding: 1rem; background: #000; border: 1px solid var(--border); color: #fff; border-radius: 12px; font-family: inherit; font-size: 1rem; }
+    .profile-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(230,57,70,.3); }
+    .profile-form input:read-only { opacity: 0.5; cursor: not-allowed; }
+
+    /* Модальное окно */
     dialog.modal {
-      background: var(--surface); color: var(--text);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 2rem; width: min(460px, 90vw);
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 2rem; width: min(460px, 90vw);
     }
     dialog.modal::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(4px); }
     dialog.modal h2 { margin-top: 0; }
     dialog.modal select, dialog.modal textarea {
-      width: 100%; padding: .7rem; margin-top: .4rem;
-      background: var(--bg); border: 1px solid var(--border);
+      width: 100%; padding: .8rem; margin-top: .4rem; background: #000; border: 1px solid var(--border);
       color: var(--text); border-radius: 8px; font-family: inherit;
     }
     .modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
-    .btn { padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
-    .btn-primary { border: none; background: var(--accent); }
 
     @media (max-width: 768px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--border); border-right: none; }
       .logo { margin-bottom: 0; }
-      .sidebar nav { flex-direction: row; gap: .5rem; }
+      .sidebar nav { flex-direction: row; gap: .5rem; overflow-x: auto; }
       .main-content { padding: 2rem 1rem; }
       h1#hello { font-size: 1.8rem; }
     }
@@ -113,22 +119,47 @@
   <aside class="sidebar">
     <a href="index.html" class="logo">ContentLab</a>
     <nav>
-      <a href="cabinet.html" class="active">Мои заявки</a>
-      <a href="booking.html">+ Новая заявка</a>
-      <a href="#" id="logoutBtn">Выйти</a>
+      <button class="active tab-btn" data-tab="bookings">📋 Мои заявки</button>
+      <button class="tab-btn" data-tab="reviews">⭐ Мои отзывы</button>
+      <button class="tab-btn" data-tab="profile">👤 Профиль</button>
+      <a href="booking.html" style="margin-top: 1rem; color: var(--accent);">+ Новая заявка</a>
+      <a href="#" id="logoutBtn" style="margin-top: auto;">Выйти</a>
     </nav>
   </aside>
 
   <main class="main-content">
     <h1 id="hello"></h1>
-    <div id="bookingsList" class="grid-3"></div>
+    
+    <section id="tab-bookings">
+      <div id="bookingsList" class="grid-3"></div>
+    </section>
+
+    <section id="tab-reviews" style="display:none;">
+      <div id="reviewsList" class="grid-3"></div>
+    </section>
+
+    <section id="tab-profile" style="display:none;">
+      <form id="profileForm" class="profile-form" novalidate>
+        <label>ФИО <input name="fullName" readonly></label>
+        <label>Логин <input name="login" readonly></label>
+        <label>Телефон <input name="phone" placeholder="+7(999)123-45-67"></label>
+        <label>Email <input name="email" type="email"></label>
+        
+        <div style="border-top: 1px solid var(--border); margin: 2rem 0 1.5rem;"></div>
+        
+        <label>Новый пароль <input name="newPassword" type="password" placeholder="Оставьте пустым, если не меняете"></label>
+        <label>Повторите пароль <input name="confirmPassword" type="password"></label>
+        
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Сохранить изменения</button>
+      </form>
+    </section>
   </main>
 
   <dialog id="reviewDialog" class="modal">
     <form method="dialog" id="reviewForm">
-      <h2>Оставить отзыв</h2>
-      <label>Оценка
-        <select name="rating" required>
+      <h2 id="reviewTitle">Оставить отзыв</h2>
+      <label>Оценка 
+        <select name="rating">
           <option value="5">5 — отлично</option>
           <option value="4">4 — хорошо</option>
           <option value="3">3 — нормально</option>
@@ -136,9 +167,7 @@
           <option value="1">1 — ужасно</option>
         </select>
       </label>
-      <label>Комментарий
-        <textarea name="comment" rows="4" maxlength="1000"></textarea>
-      </label>
+      <label>Комментарий <textarea name="comment" rows="4" maxlength="1000"></textarea></label>
       <div class="modal-actions">
         <button value="cancel" class="btn">Отмена</button>
         <button value="save" class="btn btn-primary">Отправить</button>
@@ -150,74 +179,132 @@
   <script src="js/auth.js"></script>
   <script src="js/common.js"></script>
   <script>
-    const user = Auth.current();
+    DB.init();
+    const user = Auth.current(); 
     if (!user || user.role !== 'user') location.href = 'login.html';
     document.getElementById('hello').textContent = 'Здравствуйте, ' + user.fullName;
+    
+    let currentBookingId = null, editingReviewId = null;
 
-    let currentBookingId = null;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); 
+        btn.classList.add('active');
+        ['bookings','reviews','profile'].forEach(t => document.getElementById('tab-' + t).style.display = t === btn.dataset.tab ? '' : 'none');
+      };
+    });
 
-    function render() {
-      const all = DB.get('bookings').filter(b => b.userId === user.id);
-      const reviews = DB.get('reviews');
+    function renderBookings() {
+      const all = DB.get('bookings').filter(b => b.userId === user.id); 
+      const reviews = DB.get('reviews'); 
       const box = document.getElementById('bookingsList');
+      
+      if (!all.length) { box.innerHTML = '<p style="color:var(--text-muted);">Пока нет заявок. <a href="booking.html" style="color:var(--accent);">Создать первую</a></p>'; return; }
+      
+      box.innerHTML = all.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(b => {
+        const rev = reviews.find(r => r.bookingId === b.id); 
+        const date = new Date(b.dateStart).toLocaleString('ru-RU');
+        const statusClass = { 'Новая': 'status-new', 'Съемка назначена': 'status-ok', 'Завершено': 'status-done', 'Отменено': 'status-cancel' }[b.status] || '';
+        const canCancel = b.status === 'Новая'; 
+        const canReview = b.status === 'Завершено' && !rev;
+        
+        return `<article class="card">
+          <h3>${escapeHTML(b.hall)}</h3>
+          <p>${escapeHTML(date)} · ${b.duration} ч.</p>
+          <p>Оплата: ${escapeHTML(b.payment)} · <b>${b.totalPrice} ₽</b></p>
+          <span class="status ${statusClass}">${escapeHTML(b.status)}</span>
+          ${rev ? `<div class="review-box"><b>Ваш отзыв:</b> ${'★'.repeat(rev.rating)}<br>${escapeHTML(rev.comment || '')}</div>` : ''}
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem;">
+            ${canCancel ? `<button class="btn" data-cancel="${b.id}">Отменить</button>` : ''}
+            ${canReview ? `<button class="btn btn-primary" data-review="${b.id}">Оставить отзыв</button>` : ''}
+          </div>
+        </article>`;
+      }).join('');
 
-      if (!all.length) {
-        box.innerHTML = '<p>Пока нет заявок. <a href="booking.html">Создать первую</a></p>';
-        return;
-      }
-
-      box.innerHTML = all
-        .slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .map(b => {
-          const rev = reviews.find(r => r.bookingId === b.id);
-          const date = new Date(b.dateStart).toLocaleString('ru-RU');
-          const statusClass = {
-            'Новая': 'status-new',
-            'Съемка назначена': 'status-ok',
-            'Завершено': 'status-done',
-            'Отменено': 'status-cancel'
-          }[b.status];
-          const canReview = b.status === 'Завершено' && !rev;
-          return `
-            <article class="card">
-              <h3>${b.hall}</h3>
-              <p>${date}</p>
-              <p>Оплата: ${b.payment}</p>
-              ${b.options.length ? `<p>Опции: ${b.options.join(', ')}</p>` : ''}
-              <span class="status ${statusClass}">${b.status}</span>
-              ${rev ? `<div class="review-box"><b>Ваш отзыв:</b> ${'★'.repeat(rev.rating)}${'☆'.repeat(5-rev.rating)}<br>${rev.comment || ''}</div>` : ''}
-              ${canReview ? `<button class="btn btn-primary" data-review="${b.id}" style="margin-top:1rem;">Оставить отзыв</button>` : ''}
-            </article>`;
-        }).join('');
+      box.querySelectorAll('[data-cancel]').forEach(btn => {
+        btn.onclick = () => {
+          showConfirm('Отменить заявку?', () => {
+            const bookings = DB.get('bookings'); const b = bookings.find(x => x.id === btn.dataset.cancel);
+            if (b) { b.status = 'Отменено'; DB.set('bookings', bookings); showToast('Заявка отменена', 'success'); renderBookings(); }
+          });
+        };
+      });
 
       box.querySelectorAll('[data-review]').forEach(btn => {
-        btn.onclick = () => {
-          currentBookingId = btn.dataset.review;
-          document.getElementById('reviewDialog').showModal();
-        };
+        btn.onclick = () => { currentBookingId = btn.dataset.review; editingReviewId = null; document.getElementById('reviewTitle').textContent = 'Оставить отзыв'; document.getElementById('reviewForm').reset(); document.getElementById('reviewDialog').showModal(); };
+      });
+    }
+
+    function renderReviews() {
+      const all = DB.get('reviews').filter(r => { const b = DB.get('bookings').find(x => x.id === r.bookingId); return b && b.userId === user.id; });
+      const box = document.getElementById('reviewsList');
+      
+      if (!all.length) { box.innerHTML = '<p style="color:var(--text-muted);">У вас пока нет отзывов.</p>'; return; }
+      
+      box.innerHTML = all.map(r => {
+        const b = DB.get('bookings').find(x => x.id === r.bookingId);
+        return `<article class="card">
+          <h3>${escapeHTML(b?.hall || '—')}</h3>
+          <p style="color:#f1c40f; font-size:1.2rem;">${'★'.repeat(r.rating)}</p>
+          <p>${escapeHTML(r.comment || '')}</p>
+          <div style="display:flex;gap:.5rem;margin-top:1rem;">
+            <button class="btn" data-edit-review="${r.id}">Редактировать</button>
+            <button class="btn" data-del-review="${r.id}" style="color:var(--accent);">Удалить</button>
+          </div>
+        </article>`;
+      }).join('');
+      
+      box.querySelectorAll('[data-edit-review]').forEach(btn => {
+        btn.onclick = () => { const r = DB.get('reviews').find(x => x.id === btn.dataset.editReview); if (!r) return; editingReviewId = r.id; currentBookingId = r.bookingId; const f = document.getElementById('reviewForm'); f.elements.rating.value = r.rating; f.elements.comment.value = r.comment || ''; document.getElementById('reviewTitle').textContent = 'Редактировать отзыв'; document.getElementById('reviewDialog').showModal(); };
+      });
+      box.querySelectorAll('[data-del-review]').forEach(btn => {
+        btn.onclick = () => { showConfirm('Удалить отзыв?', () => { DB.set('reviews', DB.get('reviews').filter(x => x.id !== btn.dataset.delReview)); renderReviews(); renderBookings(); showToast('Удалено', 'success'); }); };
       });
     }
 
     document.getElementById('reviewForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const dlg = document.getElementById('reviewDialog');
-      if (e.submitter?.value === 'cancel') { dlg.close(); return; }
-      const f = e.target;
-      const reviews = DB.get('reviews');
-      reviews.push({
-        id: DB.id(),
-        bookingId: currentBookingId,
-        rating: +f.elements.rating.value,
-        comment: f.elements.comment.value.trim(),
-        createdAt: new Date().toISOString()
-      });
-      DB.set('reviews', reviews);
-      dlg.close();
-      f.reset();
-      render();
+      e.preventDefault(); const dlg = document.getElementById('reviewDialog'); if (e.submitter?.value === 'cancel') { dlg.close(); return; }
+      const f = e.target; const reviews = DB.get('reviews');
+      if (editingReviewId) { 
+        const r = reviews.find(x => x.id === editingReviewId); 
+        if (r) { r.rating = +f.elements.rating.value; r.comment = f.elements.comment.value.trim(); r.status = 'pending'; } 
+      } else { 
+        reviews.push({ id: DB.id(), bookingId: currentBookingId, userId: user.id, rating: +f.elements.rating.value, comment: f.elements.comment.value.trim(), status: 'pending', createdAt: new Date().toISOString() }); 
+      }
+      DB.set('reviews', reviews); dlg.close(); f.reset(); renderReviews(); renderBookings(); showToast('Отзыв отправлен на модерацию', 'success');
     });
 
-    render();
+    function renderProfile() {
+      const f = document.getElementById('profileForm');
+      f.elements.fullName.value = user.fullName; 
+      f.elements.login.value = user.login; 
+      f.elements.phone.value = user.phone || ''; 
+      f.elements.email.value = user.email || '';
+    }
+
+    document.getElementById('profileForm').addEventListener('submit', e => {
+      e.preventDefault(); 
+      const f = e.target; 
+      const phone = f.elements.phone.value.trim(); 
+      const email = f.elements.email.value.trim(); 
+      const newPassword = f.elements.newPassword.value; 
+      const confirmPassword = f.elements.confirmPassword.value;
+      
+      if (newPassword && newPassword !== confirmPassword) return showToast('Пароли не совпадают', 'error');
+      
+      const users = DB.get('users'); 
+      const u = users.find(x => x.id === user.id);
+      if (u) { 
+        u.phone = phone; u.email = email; 
+        if (newPassword) u.passwordHash = hashPassword(newPassword); 
+        DB.set('users', users); 
+        if (typeof Auth.setSession === 'function') Auth.setSession(u);
+      }
+      showToast('Профиль обновлён', 'success'); 
+      f.reset(); renderProfile();
+    });
+
+    renderBookings(); renderReviews(); renderProfile();
   </script>
 </body>
 </html>
